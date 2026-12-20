@@ -1,0 +1,23 @@
+@model CatalogForm
+@{
+    var kind = (string)ViewBag.Kind; var singular = (string)ViewBag.Singular;
+    var editing = Model.Id != 0; ViewData["Title"] = (editing ? "Edit " : "Add ") + singular;
+}
+<div class="page-heading"><div><h1>@ViewData["Title"]</h1><p>@(editing ? "Update the existing record." : "Enter the details to create a new record.")</p></div><a asp-action="Index" asp-route-kind="@kind" class="btn btn-light"><i class="fas fa-arrow-left me-2"></i>Back</a></div>
+<form asp-action="Save" asp-route-kind="@kind" method="post" enctype="multipart/form-data" class="card panel form-card validated-form">
+ <input asp-for="Id" type="hidden" />
+ <div class="panel-header"><div><h2>@singular information</h2><p>Fields marked * are required.</p></div></div>
+ <div class="form-body">
+  <div asp-validation-summary="ModelOnly" class="alert alert-danger form-errors"></div>
+  <div class="field"><label asp-for="Name" class="form-label">Name *</label><input asp-for="Name" class="form-control" required minlength="2" maxlength="100" placeholder="Enter name" /><span asp-validation-for="Name" class="invalid-feedback d-block"></span></div>
+  @if(kind == "cinemas") { <div class="field"><label asp-for="Address" class="form-label">Address *</label><input asp-for="Address" class="form-control" required maxlength="200" placeholder="Cinema location" /><span asp-validation-for="Address" class="invalid-feedback d-block"></span></div> }
+  <div class="field"><label asp-for="Description" class="form-label">Description</label><textarea asp-for="Description" class="form-control" rows="4" maxlength="1000" placeholder="Enter a short description"></textarea><span asp-validation-for="Description" class="invalid-feedback d-block"></span></div>
+  @if(kind != "categories"){
+    <div class="field"><label asp-for="Image" class="form-label">Image</label>
+    @if(Model.ExistingImage is not null){<div class="existing-image"><img src="@Model.ExistingImage" alt="Current image" /><label class="form-check"><input asp-for="RemoveImage" class="form-check-input" /> Remove current image</label></div>}
+    <input asp-for="Image" class="form-control file-image" type="file" accept=".jpg,.jpeg,.png,.webp" data-image-preview="preview" />
+    <div class="form-text">JPG, PNG or WebP · up to 5 MB.</div><span asp-validation-for="Image" class="invalid-feedback d-block"></span><div id="preview" class="file-preview"></div></div>
+  }
+ </div>
+ <div class="form-footer"><a asp-action="Index" asp-route-kind="@kind" class="btn btn-light">Cancel</a><button type="submit" class="btn btn-primary"><i class="fas fa-save me-2"></i>@(editing ? "Save changes" : "Create " + singular.ToLowerInvariant())</button></div>
+</form>

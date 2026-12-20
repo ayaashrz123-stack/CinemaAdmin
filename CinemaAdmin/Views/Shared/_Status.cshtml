@@ -1,0 +1,6 @@
+@model MovieStatus
+@{
+    var text = Model == MovieStatus.NowShowing ? "Now showing" : Model.ToString();
+    var style = Model == MovieStatus.NowShowing ? "showing" : Model == MovieStatus.Upcoming ? "upcoming" : "ended";
+}
+<span class="status-badge @style"><i></i>@text</span>

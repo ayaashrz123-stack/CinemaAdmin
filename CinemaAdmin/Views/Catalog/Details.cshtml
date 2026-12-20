@@ -1,0 +1,11 @@
+@model INamedEntity
+@{ var kind = (string)ViewBag.Kind; var image = (Model as IImageEntity)?.ImagePath; ViewData["Title"] = Model.Name; }
+<div class="page-heading"><div><h1>@Model.Name</h1><p>@ViewBag.Singular details</p></div><div class="d-flex gap-2"><a asp-action="Index" asp-route-kind="@kind" class="btn btn-light">Back</a><a asp-action="Edit" asp-route-kind="@kind" asp-route-id="@Model.Id" class="btn btn-primary"><i class="fas fa-pen me-2"></i>Edit</a></div></div>
+<section class="card panel form-card">
+ <div class="panel-header"><h2>Information</h2></div><div class="form-body">
+  @if(kind!="categories"){<div class="detail-image">@if(image is not null){<img src="@image" alt="@Model.Name" />}else{<i class="fas @(kind=="cinemas" ? "fa-building" : "fa-user")"></i>}</div>}
+  <dl class="detail-grid"><dt>ID</dt><dd>#@Model.Id</dd><dt>Name</dt><dd>@Model.Name</dd>
+  @if(Model is Cinema cinema){<dt>Address</dt><dd>@cinema.Address</dd>}
+  <dt>Description</dt><dd>@(string.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</dd></dl>
+ </div>
+</section>
