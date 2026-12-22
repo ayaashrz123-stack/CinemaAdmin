@@ -2,6 +2,10 @@
 
 An ASP.NET Core MVC cinema management application built with C#, Entity Framework Core and SQLite. The frontend uses Bootstrap and the supplied Falcon v3.24.0 theme assets, with a custom dashboard layout.
 
+## فيديو المشروع
+تم إرسال فيديو المشروع لحضرتك عبر الواتساب.
+
+
 ## Run the project
 
 ### Visual Studio
